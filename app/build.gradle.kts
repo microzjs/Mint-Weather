@@ -23,9 +23,9 @@ configure<ApplicationExtension> {
     namespace = "org.breezyweather"
 
     defaultConfig {
-        applicationId = "org.breezyweather"
+        applicationId = "com.mint.weather"
         versionCode = 60202
-        versionName = "6.2.2"
+        versionName = "1.0.0-breezy6.2.2"
 
         buildConfigField("String", "COMMIT_COUNT", "\"${getCommitCount()}\"")
         buildConfigField("String", "COMMIT_SHA", "\"${getGitSha()}\"")
@@ -52,7 +52,7 @@ configure<ApplicationExtension> {
 
     buildTypes {
         named("debug") {
-            applicationIdSuffix = ".debug"
+            // Stable fork package for side-by-side installation.
             versionNameSuffix = "-r${getCommitCount()}"
         }
         named("release") {
@@ -67,6 +67,17 @@ configure<ApplicationExtension> {
     val localProperties = Properties()
     if (project.rootProject.file("local.properties").canRead()) {
         localProperties.load(project.rootProject.file("local.properties").inputStream())
+    }
+    localProperties.getProperty("mint.keystore")?.let { keyPath ->
+        signingConfigs.create("mintRelease") {
+            storeFile = file(keyPath)
+            storePassword = localProperties.getProperty("mint.storepass")
+            keyAlias = "mint-weather"
+            keyPassword = localProperties.getProperty("mint.storepass")
+        }
+        buildTypes.named("release") {
+            signingConfig = signingConfigs.getByName("mintRelease")
+        }
     }
     val globalProperties = Properties()
     if (project.rootProject.file("gradle.properties").canRead()) {

@@ -1,3 +1,11 @@
+# Mint Weather 隐私补充说明
+
+Mint Weather 基于 Breezy Weather 6.2.2 修改。本项目不增加广告、统计 SDK、应用列表查询或新的天气代理服务。定制组件使用应用自身缓存；天气数据源、定位和后台更新沿用 Freenet 版本。使用哪些服务以及传输哪些数据，仍取决于所选数据源与授权设置。
+
+以下保留上游隐私说明。涉及上游名称、联系方式的内容属于原项目；Mint Weather 问题请提交到本仓库。
+
+---
+
 Breezy Weather doesn’t collect any personal data.
 
 Optionally, it can access your approximate or precise location to find weather data for your position. This data is shared with weather sources. If you don’t want to share your location, you can deny permissions and choose a city manually.

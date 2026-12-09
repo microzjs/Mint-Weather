@@ -29,9 +29,7 @@ import org.breezyweather.R
 import org.breezyweather.background.receiver.widget.WidgetClockDayHorizontalProvider
 import org.breezyweather.common.extensions.formatMeasure
 import org.breezyweather.common.extensions.getFormattedMediumDayAndMonthInAdditionalCalendar
-import org.breezyweather.common.extensions.getShortWeekdayDayMonth
 import org.breezyweather.common.options.appearance.CalendarHelper
-import org.breezyweather.domain.location.model.getPlace
 import org.breezyweather.domain.location.model.isDaylight
 import org.breezyweather.domain.settings.SettingsManager
 import org.breezyweather.remoteviews.Widgets
@@ -119,7 +117,9 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
         )
 
         // Date
-        val dateFormat = getShortWeekdayDayMonth(context)
+        val dateFormat = android.text.format.DateFormat.getBestDateTimePattern(
+            context.resources.configuration.locales[0], "EEE MMMM dd"
+        )
         views.setString(
             R.id.widget_clock_day_title,
             "setTimeZone",
@@ -138,10 +138,17 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
 
         weather.current?.weatherCode?.let {
             views.setViewVisibility(R.id.widget_clock_day_icon, View.VISIBLE)
-            views.setImageViewUri(
-                R.id.widget_clock_day_icon,
-                ResourceHelper.getWidgetNotificationIconUri(provider, it, dayTime, minimalIcon, color.minimalIconColor)
-            )
+            if (minimalIcon) {
+                views.setImageViewUri(
+                    R.id.widget_clock_day_icon,
+                    ResourceHelper.getWidgetNotificationIconUri(provider, it, dayTime, true, color.minimalIconColor)
+                )
+            } else {
+                views.setImageViewBitmap(
+                    R.id.widget_clock_day_icon,
+                    org.breezyweather.remoteviews.MintWidgetIcons.icon(it.id)
+                )
+            }
         } ?: views.setViewVisibility(R.id.widget_clock_day_icon, View.INVISIBLE)
         views.setTextViewText(
             R.id.widget_clock_day_alternate_calendar,
@@ -152,13 +159,28 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
             }
         )
         val builder = StringBuilder()
-        builder.append(location.getPlace(context))
+        // Mint Weather: no location name in this compact widget.
+        val weatherLabel = when (weather.current?.weatherCode?.id) {
+            "clear" -> R.string.weather_kind_clear
+            "partly_cloudy" -> R.string.weather_kind_partly_cloudy
+            "rain" -> R.string.weather_kind_rain
+            "snow" -> R.string.weather_kind_snow
+            "fog" -> R.string.weather_kind_fog
+            "haze" -> R.string.weather_kind_haze
+            "wind" -> R.string.weather_kind_wind
+            "sleet" -> R.string.weather_kind_sleet
+            "hail" -> R.string.weather_kind_hail
+            "thunder", "thunderstorm" -> R.string.weather_kind_thunder
+            else -> R.string.weather_kind_cloudy
+        }
+        builder.append(context.getString(weatherLabel))
         weather.current?.temperature?.temperature?.let {
             builder.append(" ").append(
                 it.formatMeasure(context, temperatureUnit, valueWidth = UnitWidth.NARROW, unitWidth = UnitWidth.NARROW)
             )
         }
         views.setTextViewText(R.id.widget_clock_day_subtitle, builder.toString())
+        views.setViewVisibility(R.id.widget_clock_day_alternate_calendar, View.GONE)
         if (color.textColor != Color.TRANSPARENT) {
             views.apply {
                 setTextColor(R.id.widget_clock_day_clock_light, color.textColor)

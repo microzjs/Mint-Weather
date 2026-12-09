@@ -180,6 +180,10 @@ internal fun AboutScreen(
         ) {
             item {
                 Header()
+                androidx.compose.material3.Text(
+                    text = stringResource(R.string.mint_attribution),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.normal_margin))
+                )
             }
             if (isUpdateCheckerEnabled) {
                 item {

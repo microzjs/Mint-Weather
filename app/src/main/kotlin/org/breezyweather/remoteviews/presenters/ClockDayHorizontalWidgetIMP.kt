@@ -194,7 +194,7 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
                 setTextColor(R.id.widget_clock_day_subtitle, color.textColor)
             }
         }
-        if (textSize != 100) {
+        if (false) { // Fixed reference typography; avoid saved scale causing clipping.
             val clockSize = context.resources.getDimensionPixelSize(R.dimen.widget_current_weather_icon_size).toFloat()
                 .times(textSize)
                 .div(100f)

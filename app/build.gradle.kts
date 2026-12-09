@@ -24,8 +24,8 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "com.mint.weather"
-        versionCode = 60202
-        versionName = "1.0.0-breezy6.2.2"
+        versionCode = 60203
+        versionName = "1.0.1-breezy6.2.2"
 
         buildConfigField("String", "COMMIT_COUNT", "\"${getCommitCount()}\"")
         buildConfigField("String", "COMMIT_SHA", "\"${getGitSha()}\"")

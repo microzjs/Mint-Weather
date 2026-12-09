@@ -31,3 +31,8 @@
 **基于 Breezy Weather 修改。** 原项目及其贡献者保留原有作品的版权；Mint Weather 的修改由 microzjs 于 2026 年完成。继续采用 [GNU LGPL v3](LICENSE)，并保留 [补充许可与商标说明](LICENSE_ADDITIONAL)。图标为 Mint Weather 自有代码绘制。其他依赖及其许可沿用上游声明。
 
 应用“关于”页面同样显示来源与修改说明。上游功能与文档见 [原始 README](docs/UPSTREAM_README.md)。请向本仓库反馈定制版问题，不要把本项目新增问题提交给上游维护者。
+
+## 自动化与通知
+
+本仓库不启用自动 GitHub Actions，也不配置构建或上传失败的邮件发送步骤。构建与发布由维护者手动执行。
+

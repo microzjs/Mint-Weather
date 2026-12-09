@@ -146,7 +146,7 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
             } else {
                 views.setImageViewBitmap(
                     R.id.widget_clock_day_icon,
-                    org.breezyweather.remoteviews.MintWidgetIcons.icon(it.id)
+                    org.breezyweather.remoteviews.MintWidgetIcons.icon(it.id, dayTime)
                 )
             }
         } ?: views.setViewVisibility(R.id.widget_clock_day_icon, View.INVISIBLE)

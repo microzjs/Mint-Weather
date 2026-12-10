@@ -173,7 +173,12 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
             "thunder", "thunderstorm" -> R.string.weather_kind_thunder
             else -> R.string.weather_kind_cloudy
         }
-        builder.append(context.getString(weatherLabel))
+        // Widget weather uses English regardless of the app's selected language.
+        val englishConfig = android.content.res.Configuration(context.resources.configuration).apply {
+            setLocale(java.util.Locale.ENGLISH)
+        }
+        val englishContext = context.createConfigurationContext(englishConfig)
+        builder.append(englishContext.getString(weatherLabel))
         weather.current?.temperature?.temperature?.let {
             builder.append(" ").append(
                 it.formatMeasure(context, temperatureUnit, valueWidth = UnitWidth.NARROW, unitWidth = UnitWidth.NARROW)

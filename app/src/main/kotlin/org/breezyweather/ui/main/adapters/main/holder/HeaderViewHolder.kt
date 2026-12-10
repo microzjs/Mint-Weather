@@ -66,12 +66,8 @@ class HeaderViewHolder(parent: ViewGroup) : AbstractMainViewHolder(
     ) {
         super.onBindView(context, location, provider, listAnimationEnabled, itemAnimationEnabled)
 
-        if (BreezyWeather.instance.debugMode) {
-            timezoneText.visibility = View.VISIBLE
-            timezoneText.text = arrayOf(location.countryCode, location.timeZone.id).joinToString(
-                context.getString(R.string.dot_separator)
-            )
-        }
+        // Keep developer region/timezone diagnostics out of the weather screen.
+        timezoneText.visibility = View.GONE
 
         location.weather?.base?.refreshTime?.let {
             refreshTimeText.visibility = View.VISIBLE

@@ -118,7 +118,7 @@ object ClockDayHorizontalWidgetIMP : AbstractRemoteViewsPresenter() {
 
         // Date
         val dateFormat = android.text.format.DateFormat.getBestDateTimePattern(
-            context.resources.configuration.locales[0], "EEE MMMM dd"
+            java.util.Locale.ENGLISH, "EEE MMMM dd"
         )
         views.setString(
             R.id.widget_clock_day_title,
